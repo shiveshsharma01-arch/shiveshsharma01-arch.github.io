@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shivesh Sharma · Mechanical Engineering</title>
+  <meta name="description" content="Experimental fluid mechanics, aerospace simulation and scientific machine learning by Shivesh Sharma, NIT Jalandhar.">
+  <link rel="preload" href="assets/fraunces.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="motion.js"></script>
+</head>
+<body id="home">
+  <header>
+    <a class="mark" href="#home" aria-label="Shivesh Sharma, home"><i></i>Shivesh Sharma</a>
+    <nav aria-label="Portfolio"><a href="#paper">Research</a><a href="#about">About me</a><a href="#work">Projects</a><a href="#contact">Contact</a></nav>
+    <a class="resume" href="assets/Shivesh-Sharma-Resume.pdf">Résumé</a>
+  </header>
+  <main>
+    <div class="journey">
+      <div class="stage">
+        <div class="sky"></div>
+        <div class="portrait">
+          <img src="assets/conference.jpeg" alt="Shivesh presenting his first paper on pipe flow and wall shear stress at iTMD 2026">
+        </div>
+        <div class="intro">
+          <p class="label">Mechanical engineering &nbsp; / &nbsp; NIT Jalandhar</p>
+          <h1>Shivesh <em>Sharma</em></h1>
+          <p>From pipe flow to flight control, my multidisciplinary work brings together fluid mechanics, aerospace engineering and machine learning.</p>
+          <a class="button" href="#paper">Explore my research</a>
+        </div>
+        <p class="caption">First conference presentation &nbsp;·&nbsp; iTMD 2026</p>
+        <img class="moon" src="assets/moon.jpg" alt="">
+        <canvas aria-hidden="true"></canvas>
+        <div class="finding">
+          <p class="label">iTMD 2026 &nbsp; / &nbsp; Paper 433</p>
+          <strong>7.2%</strong>
+          <p class="measure">relative error in wall shear stress</p>
+          <p>We used measured flow velocities to estimate the drag per unit area on a pipe wall. We compared our prediction with the Shah–London reference.</p>
+        </div>
+      </div>
+    </div>
+    <section id="paper" class="wrap">
+      <div class="kicker">Research &nbsp; / &nbsp; iTMD 2026 · Paper 433</div>
+      <h2>Analysis of Velocity Profile Development and Wall Shear Stress Reconstruction in Pipe Flow Using PIV and PINNs</h2>
+      <p class="byline">Shivesh Sharma, Arjun Sikka and Dr. Dushyant Singh</p>
+      <div class="columns">
+        <div>
+          <h3>Measuring flow near a wall</h3>
+          <p>The drag a fluid exerts on a pipe wall depends on how quickly velocity changes near the surface. That’s where optical measurements are hardest to resolve.</p>
+          <a class="button" href="assets/paper.pdf">Read the paper (PDF)</a>
+        </div>
+        <div>
+          <h3>From particles to a prediction</h3>
+          <p>We tracked tracer particles between images to measure the developing flow. At 27 cm from the inlet, we used the fully developed velocity profile to train a physics-informed neural network.</p>
+          <p>We calculated wall shear stress from the reconstructed velocity gradient. Our estimate differed by 7.2% from the Shah–London reference.</p>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="wrap">
+      <div class="kicker">About me</div>
+      <div class="columns">
+        <div><h2>Mechanical engineering at NIT Jalandhar</h2><p>B.Tech. · Class of 2028</p></div>
+        <div>
+          <p>I work with Dr. Dushyant Singh in the Heat Transfer Lab. During my research internship in June and July 2026, I analysed the velocity fields that became the basis of my first conference paper.</p>
+          <p>As student coordinator of the BIS Student Chapter, I studied how Kalsi Motors in Jalandhar tests submersible pumpsets. I helped draft revisions to IS 8034:2018 covering materials, surface finish and service life for submission to BIS.</p>
+          <p class="tools">ANSYS Fluent · SolidWorks · Python · MATLAB · PyTorch · PIVlab</p>
+        </div>
+      </div>
+    </section>
+    <section id="work" class="wrap">
+      <div class="kicker">Projects</div>
+      <article class="dqn">
+        <h2>500 m vertical hop control</h2>
+        <div class="metrics">
+          <div><b>3.36%</b>Mean peak-height error</div>
+          <div><b>21 / 21</b>Development cases meeting all three targets</div>
+          <div><b>0.531%</b>Static pressure error at 950 kPa</div>
+        </div>
+        <div class="columns">
+          <div>
+            <h3>Flight simulation</h3>
+            <p>I connected nozzle simulations to a flight model. A deep Q-network (DQN) selected the ascent pressure, then a feedback controller guided the descent.</p>
+            <p>The hybrid controller met the height, touchdown speed and fuel targets for all 21 simulated starting masses. DQN alone passed one case. Timed ascent with guided descent also passed all 21, with a lower mean height error of 2.40%.</p>
+          </div>
+          <div>
+            <h3>Nozzle model</h3>
+            <p>Relative L2 errors against a withheld 950 kPa CFD field</p>
+            <dl>
+              <div><dt>Axial velocity</dt><dd>1.029%</dd></div>
+              <div><dt>Radial velocity</dt><dd>2.346%</dd></div>
+              <div><dt>Static pressure</dt><dd>0.531%</dd></div>
+              <div><dt>Static temperature</dt><dd>0.277%</dd></div>
+            </dl>
+            <details><summary>Model limits</summary><p>Linear interpolation was more accurate on this field. The model used 300 K air and a provisional thrust map. The mass sweep was part of controller development.</p></details>
+          </div>
+        </div>
+      </article>
+      <article class="row">
+        <div class="result"><b>9.71%</b>Temperature error</div>
+        <div><h3>Jet impingement heat transfer</h3>
+          <dl>
+            <div><dt>Axial velocity error</dt><dd>10.3%</dd></div>
+            <div><dt>Radial velocity error</dt><dd>3.4%</dd></div>
+          </dl>
+          <p>I trained a model on half the CFD data to reconstruct the flow and temperature fields. Small changes to the temperature gradient near the wall made peak heat transfer harder to predict.</p>
+        </div>
+      </article>
+      <article class="row">
+        <div class="result"><b>First prize</b>Mechathon 2026</div>
+        <div>
+          <h3>Smart waste segregator</h3>
+          <p>I designed a three-compartment bin in SolidWorks. A camera and a convolutional neural network identify each item, then motorised flaps guide it into the right compartment. I demonstrated the prototype at Manak Mahotsav in Srinagar.</p>
+        </div>
+      </article>
+      <article class="row">
+        <div class="result"><b>First prize</b>BIS World Standards Day 2026</div>
+        <div>
+          <h3>Dual-axis solar tracker</h3>
+          <p>I built a tracker that uses photodiodes to find the strongest light and servo motors to tilt a solar panel toward it. I also demonstrated a separate control algorithm that uses weather forecasts to reserve energy ahead of cloudy days.</p>
+        </div>
+      </article>
+    </section>
+    <section id="contact">
+      <div class="wrap">
+        <div class="kicker">Contact</div>
+        <h2>Let’s <em>connect</em></h2>
+        <p>I'm interested in research and engineering opportunities in thermal fluids, simulation and experimental systems.</p>
+        <a class="button" href="mailto:shiveshsharma01@gmail.com">Email me</a>
+        <a href="https://github.com/shiveshsharma01-arch">GitHub</a>
+        <a href="https://www.linkedin.com/in/shiveshsharma01/">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+  <footer><a href="#home">Back to top</a><a href="https://svs.gsfc.nasa.gov/5415/">Moon imagery · NASA’s Scientific Visualization Studio</a></footer>
+</body>
+</html>
